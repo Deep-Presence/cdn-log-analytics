@@ -1,0 +1,59 @@
+{
+  "current_sprint": "v2",
+  "last_updated": "2026-03-30T01:15:00Z",
+  "completed": [
+    {
+      "task": "Foundation scaffolding for CDN-edge-first architecture",
+      "description": "Created complete project structure with ~105 files: pyproject.toml, core/ (models, adapters, enrichment, classification, ingestion, storage, auth, queue, shared), api/ (app factory, 4 CDN ingestion endpoints, dashboard, internal, health routers, middleware), docker/, alembic/, scripts/, tests/, docs/, edge_integrations/ (Cloudflare Worker template)",
+      "completed_at": "2026-03-29T21:30:00Z",
+      "files_created": 105,
+      "key_decisions": ["Redis Streams for enrichment queue (OQ-2)", "PostgreSQL + TimescaleDB for hot storage (OQ-3)", "Batching for CF Worker (OQ-1)"]
+    },
+    {
+      "task": "Phase 1A: CloudFront + Firehose CDN adapter implementation",
+      "description": "Full CloudFront adapter (core/adapters/cloudfront.py, ~530 lines): Firehose JSON envelope → base64 decode → TSV parsing → unified schema. 128 tests across 22 classes in test_cloudfront.py (~1050 lines). 6 fixture files in tests/fixtures/cloudfront/. Updated integration guide with 17-field TSV ordering table. Features: header-row detection for field ordering resilience, cs-uri-stem splitting, strict base64 validation, Firehose protocol header logging, CRLF handling via splitlines(). Codex-reviewed (GPT-5.3-Codex) at planning and implementation stages — 3 bugs fixed from review.",
+      "completed_at": "2026-03-30T01:15:00Z",
+      "files_created": 8,
+      "files_modified": 1,
+      "key_decisions": ["Header-row detection for field ordering resilience", "cs-uri-stem splitting prevents double-counting", "Invalid sc-status skips record (not default 200)", "base64.b64decode(validate=True) for strict validation", "Firehose response format (200 + requestId) deferred to Phase 1B router wiring"]
+    },
+    {
+      "task": "Phase 1A: Vercel Log Drain adapter + HMAC verification + endpoint wiring",
+      "description": "Full Vercel Log Drain integration: adapter (453 lines) parsing real nested proxy payload structure, HMAC-SHA1 verification utility (66 lines), API endpoint wiring with handshake support (returns 200 for drain verification). 108 adapter tests + 11 HMAC tests + 13 API endpoint tests = 231 total passing. NDJSON fallback, userAgent array handling, statusCode=-1→502 mapping, idempotency key with Vercel ID primary + spec composite fallback. Codex-reviewed (GPT-5.3-Codex) at planning and implementation stages — 3 critical bugs fixed from review (handshake 200 vs 202, idempotency key collapse, rejected count).",
+      "completed_at": "2026-03-30T01:15:00Z",
+      "files_created": 3,
+      "files_modified": 6,
+      "key_findings": [
+        "Vercel actual payload has nested proxy object — internal docs were wrong (flat camelCase assumed)",
+        "proxy.userAgent is an array of strings, not a single string",
+        "proxy.vercelCache is the cache status field, not cacheStatus",
+        "proxy.path includes query string — split with urllib.parse.urlsplit",
+        "build logs have no proxy object — skipped gracefully with warning",
+        "Handshake must return HTTP 200 (not 202) for drain verification",
+        "HMAC-SHA1 with constant-time comparison via hmac.compare_digest"
+      ]
+    },
+    {
+      "task": "Phase 1A: Cloudflare Logpush adapter implementation",
+      "description": "Full Logpush adapter (core/adapters/cloudflare_logpush.py, ~350 lines): NDJSON parsing, nanosecond timestamp support, URI splitting (ClientRequestURI → path + query_string), response_time_ms computation from EdgeStart/EdgeEnd, ClientRequestHeaders nested dict extraction for Sec-Fetch-* headers, native ASN mapping (ClientASN + ClientASNDescription), empty body handling for ownership verification. 129 tests across 20 classes. 6 NDJSON fixture files. Updated integration guide (fixed query param name, added ownership note, expanded field table). Codex-reviewed (GPT-5.3-Codex) — 12/12 audit checks passed, no blocking issues.",
+      "completed_at": "2026-03-29T23:00:00Z",
+      "files_modified": ["core/adapters/cloudflare_logpush.py", "tests/core/adapters/test_cloudflare_logpush.py", "edge_integrations/docs/cloudflare_logpush_guide.md"],
+      "files_created": ["tests/fixtures/cloudflare_logpush/single_gptbot.ndjson", "tests/fixtures/cloudflare_logpush/single_human_chrome.ndjson", "tests/fixtures/cloudflare_logpush/batch_mixed.ndjson", "tests/fixtures/cloudflare_logpush/enterprise_fields.ndjson", "tests/fixtures/cloudflare_logpush/edge_cases.ndjson", "tests/fixtures/cloudflare_logpush/empty_payload.ndjson"],
+      "key_decisions": ["Empty body returns [] for Logpush ownership verification (intentional divergence from Worker)", "cdn_headers uses Logpush-semantic keys (ray_id, edge_colo_code) not Worker keys (cf_ray, colo)", "Duplicate helpers across adapters (no shared base class yet)"]
+    }
+  ],
+  "in_progress": [],
+  "pending": [
+    "Phase 1B: Implement enrichment fast path",
+    "Phase 1B: Implement classification cascade",
+    "Phase 1B: Implement write batcher + storage writer",
+    "Phase 1B: Implement bot signature registry loader",
+    "Phase 1B: Implement slow path DNS verification",
+    "Phase 1B: Wire up ingestion router with adapters (incl. Firehose 200 response)",
+    "Phase 1B: Wire up X-Amz-Firehose-Access-Key auth for CloudFront endpoint",
+    "Phase 1B: Implement rate limiting (Redis sliding window)",
+    "Phase 1B: Implement DLQ routing for failed records",
+    "Phase 1B: Implement validation layer with rejected count tracking"
+  ],
+  "blocked": []
+}

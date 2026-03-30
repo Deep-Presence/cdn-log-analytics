@@ -1,0 +1,21 @@
+[
+  {
+    "timestamp": 1711641121847,
+    "host": "example.com",
+    "method": "GET",
+    "path": "/blog/ai-search-optimization",
+    "query_string": "",
+    "client_ip": "20.15.240.42",
+    "user_agent": "Mozilla/5.0 (compatible; GPTBot/1.0; +https://openai.com/gptbot)",
+    "referer": null,
+    "status_code": 200,
+    "response_bytes": 15234,
+    "cf_ray": "abc123def456",
+    "cf_country": "US",
+    "cache_status": "HIT",
+    "sec_fetch_site": null,
+    "sec_fetch_dest": null,
+    "sec_fetch_mode": null,
+    "accept_language": null
+  }
+]

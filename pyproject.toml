@@ -1,0 +1,81 @@
+[project]
+name = "log-analytics-service"
+version = "0.1.0"
+description = "Deep Presence Log Analytics Service — CDN-edge-first log ingestion, enrichment, classification, and storage"
+requires-python = ">=3.12"
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.115,<1.0",
+    "uvicorn[standard]>=0.32,<1.0",
+    "python-multipart>=0.0.12",
+
+    # Data validation & settings
+    "pydantic>=2.5,<3",
+    "pydantic-settings>=2.0,<3",
+    "python-dotenv>=1.0,<2",
+
+    # Database (PostgreSQL + SQLAlchemy Core + Alembic)
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "psycopg2-binary>=2.9",
+    "alembic>=1.13",
+
+    # Redis
+    "redis[hiredis]>=5.0,<6",
+
+    # GeoIP & ASN
+    "geoip2>=4.8,<5",
+    "maxminddb>=2.6,<3",
+
+    # DNS verification
+    "dnspython>=2.6,<3",
+
+    # Async HTTP client (monolith auth calls)
+    "httpx>=0.27,<1",
+
+    # Structured logging
+    "structlog>=24.1",
+
+    # YAML (bot signature registry)
+    "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "httpx",
+    "ruff>=0.4",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["core*", "api*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: end-to-end tests requiring PostgreSQL and Redis",
+    "slow: tests that take >10s",
+]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["core"]
+omit = ["core/config/*", "scripts/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

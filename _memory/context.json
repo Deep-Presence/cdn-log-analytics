@@ -1,0 +1,26 @@
+{
+  "sprint": "v2",
+  "sprint_goal": "Phase 1A — Implement CDN adapter layer (all 4 CDN integrations)",
+  "constraints": [
+    "CDN-edge-first architecture only — no origin-side middleware",
+    "4 CDN integrations: Cloudflare Worker, Cloudflare Logpush, Vercel Log Drains, CloudFront + Firehose",
+    "Python 3.12.8, venv (not .venv)",
+    "Port 8001 to avoid collision with monolith",
+    "Redis Streams for enrichment queue",
+    "TimescaleDB for hot storage",
+    "Batching for Cloudflare Worker (100 records / 10s)",
+    "Adapters are stateless pure functions — no enrichment, classification, or storage logic",
+    "All adapters must implement CDNAdapter protocol (base.py)",
+    "Do not modify unified_record.py or base.py without Aryan's approval",
+    "Use Codex (GPT-5.3-Codex) for plan and code reviews"
+  ],
+  "active_branches": ["feat/foundation-scaffolding"],
+  "key_files_in_flux": [
+    "core/adapters/vercel.py",
+    "core/auth/hmac_verification.py",
+    "api/routers/ingestion.py",
+    "tests/core/adapters/test_vercel.py",
+    "core/adapters/cloudflare_logpush.py",
+    "tests/core/adapters/test_cloudflare_logpush.py"
+  ]
+}

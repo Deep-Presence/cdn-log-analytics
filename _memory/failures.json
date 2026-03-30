@@ -1,0 +1,32 @@
+[
+  {
+    "id": "F-001",
+    "date": "2026-03-30T01:00:00Z",
+    "what_broke": "CloudFront adapter header-row field map not persisted across Firehose records",
+    "root_cause": "field_map was reset to _DEFAULT_FIELD_MAP inside the for-loop for each Firehose record. If header appeared in first record only, subsequent records in the same reordered format were parsed with default positions and silently failed.",
+    "fix_applied": "Introduced batch_field_map variable outside the loop that persists detected header mapping across all records in the batch.",
+    "lesson": "Firehose batches multiple records[].data entries in one delivery. Any per-record state that should apply batch-wide must be declared outside the record iteration loop.",
+    "files_affected": ["core/adapters/cloudfront.py"],
+    "detected_by": "Codex GPT-5.3-codex code review"
+  },
+  {
+    "id": "F-002",
+    "date": "2026-03-30T01:00:00Z",
+    "what_broke": "base64.b64decode without validate=True silently accepts malformed input",
+    "root_cause": "Python's base64.b64decode() without validate=True accepts some non-base64 characters (e.g., '@@@@' decodes to b'' without error). This means malformed Firehose data could be silently accepted with no warning logged.",
+    "fix_applied": "Added validate=True to base64.b64decode() call. Now raises binascii.Error for any non-base64 input.",
+    "lesson": "Always use validate=True with base64.b64decode() when the input comes from an external system and correctness matters more than leniency.",
+    "files_affected": ["core/adapters/cloudfront.py"],
+    "detected_by": "Codex GPT-5.3-codex code review"
+  },
+  {
+    "id": "F-003",
+    "date": "2026-03-30T01:00:00Z",
+    "what_broke": "Partial header-row detection could produce incomplete field map causing opaque KeyError",
+    "root_cause": "_detect_header_row accepted >=80% match and returned only matched fields. If a required field was missing from the header, _parse_record would raise KeyError caught as generic 'cf_firehose_record_parse_error' — hard to diagnose.",
+    "fix_applied": "Added required-field validation after header detection. If any required field is missing, logs a specific warning with the missing field names and falls back to default positional mapping.",
+    "lesson": "Header detection should validate completeness before committing to a dynamic mapping. Partial maps cause downstream failures that are hard to diagnose.",
+    "files_affected": ["core/adapters/cloudfront.py"],
+    "detected_by": "Codex GPT-5.3-codex code review"
+  }
+]

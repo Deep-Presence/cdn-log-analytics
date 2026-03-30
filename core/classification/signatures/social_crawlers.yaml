@@ -1,0 +1,48 @@
+version: "1.0.0"
+updated_at: "2026-03-28"
+bots:
+  - id: facebookexternalhit
+    name: facebookexternalhit
+    visitor_type: social_crawler
+    ai_platform: null
+    ua_patterns:
+      - "facebookexternalhit"
+      - "Facebot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: twitterbot
+    name: Twitterbot
+    visitor_type: social_crawler
+    ai_platform: null
+    ua_patterns:
+      - "Twitterbot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: linkedinbot
+    name: LinkedInBot
+    visitor_type: social_crawler
+    ai_platform: null
+    ua_patterns:
+      - "LinkedInBot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: slackbot
+    name: Slackbot
+    visitor_type: social_crawler
+    ai_platform: null
+    ua_patterns:
+      - "Slackbot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: discordbot
+    name: Discordbot
+    visitor_type: social_crawler
+    ai_platform: null
+    ua_patterns:
+      - "Discordbot"
+    rdns_suffixes: []
+    ip_ranges: []

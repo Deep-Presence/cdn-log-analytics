@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env
+.env.local
+.env.test.local
+
+# MaxMind databases (downloaded at runtime, not committed)
+data/*.mmdb
+
+# Docker volumes
+docker/volumes/
+
+# Coverage
+.coverage
+htmlcov/
+
+# pytest
+.pytest_cache/
+
+# Ruff
+.ruff_cache/
+
+# mypy
+.mypy_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Distribution
+.dist/
+
+# Node.js — archived client snippets
+client_snippets/node/node_modules/
+client_snippets/node/dist/
+client_snippets/node/.vitest/
+
+# Edge integrations — Cloudflare Worker
+edge_integrations/cloudflare_worker/node_modules/
+edge_integrations/cloudflare_worker/dist/
+edge_integrations/cloudflare_worker/.wrangler/
+
+
+_archive/

@@ -1,0 +1,65 @@
+version: "1.0.0"
+updated_at: "2026-03-28"
+bots:
+  - id: ahrefsbot
+    name: AhrefsBot
+    visitor_type: seo_tool_crawler
+    ai_platform: null
+    ua_patterns:
+      - "AhrefsBot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: semrushbot
+    name: SemrushBot
+    visitor_type: seo_tool_crawler
+    ai_platform: null
+    ua_patterns:
+      - "SemrushBot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: dotbot
+    name: DotBot
+    visitor_type: seo_tool_crawler
+    ai_platform: null
+    ua_patterns:
+      - "DotBot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: mj12bot
+    name: MJ12bot
+    visitor_type: seo_tool_crawler
+    ai_platform: null
+    ua_patterns:
+      - "MJ12bot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: uptimerobot
+    name: UptimeRobot
+    visitor_type: monitoring_bot
+    ai_platform: null
+    ua_patterns:
+      - "UptimeRobot"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: pingdom
+    name: Pingdom
+    visitor_type: monitoring_bot
+    ai_platform: null
+    ua_patterns:
+      - "Pingdom"
+    rdns_suffixes: []
+    ip_ranges: []
+
+  - id: site24x7
+    name: Site24x7
+    visitor_type: monitoring_bot
+    ai_platform: null
+    ua_patterns:
+      - "Site24x7"
+    rdns_suffixes: []
+    ip_ranges: []

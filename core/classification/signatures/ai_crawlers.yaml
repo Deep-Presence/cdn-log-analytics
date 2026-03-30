@@ -1,0 +1,84 @@
+version: "1.0.0"
+updated_at: "2026-03-28"
+bots:
+  - id: gptbot
+    name: GPTBot
+    visitor_type: ai_crawler_training
+    ai_platform: openai
+    ua_patterns:
+      - "GPTBot"
+    rdns_suffixes:
+      - ".openai.com"
+    ip_ranges: []
+
+  - id: chatgpt_user
+    name: ChatGPT-User
+    visitor_type: ai_crawler_rag
+    ai_platform: openai
+    ua_patterns:
+      - "ChatGPT-User"
+    rdns_suffixes:
+      - ".openai.com"
+    ip_ranges: []
+
+  - id: oai_searchbot
+    name: OAI-SearchBot
+    visitor_type: ai_crawler_rag
+    ai_platform: openai
+    ua_patterns:
+      - "OAI-SearchBot"
+    rdns_suffixes:
+      - ".openai.com"
+    ip_ranges: []
+
+  - id: claudebot
+    name: ClaudeBot
+    visitor_type: ai_crawler_training
+    ai_platform: anthropic
+    ua_patterns:
+      - "ClaudeBot"
+      - "anthropic-ai"
+    rdns_suffixes:
+      - ".anthropic.com"
+    ip_ranges: []
+
+  - id: perplexitybot
+    name: PerplexityBot
+    visitor_type: ai_crawler_rag
+    ai_platform: perplexity
+    ua_patterns:
+      - "PerplexityBot"
+    rdns_suffixes:
+      - ".perplexity.ai"
+    ip_ranges: []
+
+  - id: google_extended
+    name: Google-Extended
+    visitor_type: ai_crawler_training
+    ai_platform: google
+    ua_patterns:
+      - "Google-Extended"
+    rdns_suffixes:
+      - ".googlebot.com"
+      - ".google.com"
+    ip_ranges: []
+
+  - id: gemini_deep_research
+    name: Gemini-Deep-Research
+    visitor_type: ai_crawler_rag
+    ai_platform: google
+    ua_patterns:
+      - "Google-Gemini"
+    rdns_suffixes:
+      - ".googlebot.com"
+      - ".google.com"
+    ip_ranges: []
+
+  - id: ccbot
+    name: CCBot
+    visitor_type: ai_crawler_training
+    ai_platform: commoncrawl
+    ua_patterns:
+      - "CCBot"
+    rdns_suffixes: []
+    ip_ranges: []

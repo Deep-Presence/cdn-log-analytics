@@ -1,0 +1,119 @@
+[
+  {
+    "id": "D-001",
+    "date": "2026-03-29",
+    "what": "Use Redis Streams for internal enrichment queue (OQ-2)",
+    "why": "Already in the stack, production-grade, supports multi-worker scenarios and persistence across restarts",
+    "alternatives": ["In-process asyncio queue (simpler but no persistence)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-002",
+    "date": "2026-03-29",
+    "what": "Use PostgreSQL + TimescaleDB for hot storage (OQ-3)",
+    "why": "Already in docker-compose, proven for time-series at this scale, daily partitions work well",
+    "alternatives": ["Plain PostgreSQL (simpler, can add TimescaleDB later)", "ClickHouse (better for analytics but more operational complexity)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-003",
+    "date": "2026-03-29",
+    "what": "Cloudflare Worker uses batching (100 records / 10s flush) (OQ-1)",
+    "why": "Production design: 30-80x fewer outbound POSTs. At 278 req/s, drops POSTs from 278/s to ~4-10/s per client",
+    "alternatives": ["One-per-request (simpler but would need rewrite for production)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-004",
+    "date": "2026-03-30",
+    "what": "CloudFront adapter uses header-row detection for field ordering resilience",
+    "why": "CloudFront field ordering is configurable per real-time log configuration. Hardcoded positions break silently if clients select fields in different order. Detected via Codex plan review (HIGH finding).",
+    "alternatives": ["Hardcoded positional constants only (simpler but fragile)", "Config file per client (too complex for Phase 1)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-005",
+    "date": "2026-03-30",
+    "what": "Invalid sc-status in CloudFront records skips the record (not default to 200)",
+    "why": "Silently defaulting to 200 corrupts analytics data. Skipping is safer — the record goes to DLQ via the ingestion pipeline. Detected via Codex plan review (MEDIUM finding).",
+    "alternatives": ["Default to 200 (CF Worker pattern, but corrupts data)", "Default to 0 or -1 sentinel (complicates downstream queries)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-006",
+    "date": "2026-03-30",
+    "what": "Firehose endpoint response format (200 + requestId/timestamp) deferred to Phase 1B router wiring",
+    "why": "AWS Firehose HTTP endpoints require 200 + {requestId, timestamp} response (not 202 + IngestResponse). This is a router concern, not adapter concern. Adapter is independent of response format.",
+    "alternatives": ["Implement now in the router stub (mixes adapter and router work)", "Add FirehoseAckResponse model now (premature — router not wired yet)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-007",
+    "date": "2026-03-30",
+    "what": "Vercel adapter uses real nested proxy payload structure (not flat camelCase from internal docs)",
+    "why": "Research revealed actual Vercel Log Drain API sends HTTP data inside a proxy object. Internal docs (API_DOCUMENTATION.md, vercel_guide.md) incorrectly assumed flat structure. Building for the real format prevents production integration failures.",
+    "alternatives": ["Build for the flat format from docs (would fail in production)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-008",
+    "date": "2026-03-30",
+    "what": "Vercel idempotency key uses Vercel log id + requestId as primary, with spec composite key (timestamp+ip+method+path+status) as fallback",
+    "why": "Vercel provides guaranteed-unique id field per log event. Using this is more robust than composite key, especially when client IPs are hidden (team privacy settings). Fallback to composite prevents constant-key collisions when IDs are missing. Codex review caught the constant-key collapse risk.",
+    "alternatives": ["Spec composite key only (weaker when IPs hidden)", "Vercel id only (no fallback when id missing)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-009",
+    "date": "2026-03-30",
+    "what": "Vercel handshake returns HTTP 200 (not 202) for drain verification",
+    "why": "Vercel docs require 200 OK for the initial drain creation verification. The endpoint's default 202 would cause Vercel to reject the drain. Codex review caught this critical bug. Implemented via JSONResponse(status_code=200) override for empty-body requests only.",
+    "alternatives": ["Return 202 for all (would break Vercel drain creation)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-010",
+    "date": "2026-03-30",
+    "what": "Vercel adapter supports both JSON array and NDJSON fallback parsing",
+    "why": "Vercel Log Drains can be configured as JSON or NDJSON format. If a client misconfigures to NDJSON, the adapter should still work. Attempts JSON array first, falls back to NDJSON line-by-line. Codex planning review identified this as critical risk.",
+    "alternatives": ["JSON-only (simpler but breaks on NDJSON-configured drains)"],
+    "decided_by": "Aryan",
+    "status": "approved"
+  },
+  {
+    "id": "D-011",
+    "date": "2026-03-29",
+    "what": "Logpush adapter returns [] for empty body (ownership verification) instead of raising AdapterParseError",
+    "why": "Logpush sends empty or minimal payloads during ownership verification during job setup. Worker never sends empty body (JSON array always has content). Intentional divergence from Worker pattern.",
+    "alternatives": ["Raise AdapterParseError like Worker (would break Logpush job creation)"],
+    "decided_by": "Implementation decision (spec-driven)",
+    "status": "approved"
+  },
+  {
+    "id": "D-012",
+    "date": "2026-03-29",
+    "what": "cdn_headers uses CDN-native key names per adapter (Worker: cf_ray/colo, Logpush: ray_id/edge_colo_code)",
+    "why": "cdn_headers contains CDN-specific metadata — each adapter uses its CDN's naming conventions rather than normalizing across adapters. Preserves provenance.",
+    "alternatives": ["Normalize all cdn_headers keys to a single convention"],
+    "decided_by": "Implementation decision",
+    "status": "approved"
+  },
+  {
+    "id": "D-013",
+    "date": "2026-03-29",
+    "what": "Duplicate helper methods (_safe_str, _safe_int, etc.) across adapters rather than extracting a shared base class",
+    "why": "Adapters are stateless pure functions per CLAUDE.md. Helpers are 3-5 lines each. Avoids premature abstraction. Natural refactoring point when all 4 adapters are built.",
+    "alternatives": ["Shared mixin or utility module"],
+    "decided_by": "Implementation decision (follows CLAUDE.md adapter design principle)",
+    "status": "approved"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/schemas/config/config.json",
+  "name": "deep-presence-log-capture",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "DP_INGEST_URL": "https://logs.yourdomain.com/v1/logs/cloudflare_worker"
+  }
+}

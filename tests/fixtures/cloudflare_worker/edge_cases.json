@@ -1,0 +1,42 @@
+[
+  {
+    "timestamp": 1711641121847,
+    "host": "example.com",
+    "method": "HEAD",
+    "path": "/",
+    "query_string": "?already-has-question-mark",
+    "client_ip": "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+    "user_agent": "",
+    "referer": "",
+    "status_code": 304,
+    "response_bytes": null,
+    "cf_ray": "",
+    "cf_country": "XX",
+    "cache_status": "BYPASS",
+    "sec_fetch_site": "",
+    "sec_fetch_dest": "",
+    "sec_fetch_mode": "",
+    "accept_language": "",
+    "extra_unknown_field": "should be ignored",
+    "another_extra": 42
+  },
+  {
+    "timestamp": "2024-03-28T18:32:01.847Z",
+    "host": "example.com",
+    "method": "GET",
+    "path": "/page",
+    "query_string": "",
+    "client_ip": "10.0.0.1",
+    "user_agent": "TestBot/1.0",
+    "referer": null,
+    "status_code": 200,
+    "response_bytes": 100,
+    "cf_ray": "test-ray",
+    "cf_country": "T1",
+    "cache_status": "HIT",
+    "sec_fetch_site": null,
+    "sec_fetch_dest": null,
+    "sec_fetch_mode": null,
+    "accept_language": null
+  }
+]

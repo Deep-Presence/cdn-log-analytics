@@ -1,0 +1,12 @@
+{
+  "requestId": "firehose-edge-001",
+  "timestamp": 1711641121000,
+  "records": [
+    {
+      "data": "MTcxMTY0MTEyMS44NDcJMjAwMTowZGI4Ojg1YTM6MDAwMDowMDAwOjhhMmU6MDM3MDo3MzM0CTMwNAkwCUhFQUQJZXhhbXBsZS5jb20JLwktCS0JLQlIaXQJUmVxSWQtZWRnZTAwMQlERlc1MC1DMQlodHRwcwlIVFRQLzIuMAktCS0="
+    },
+    {
+      "data": "MTcxMTY0MTEyNS41MDAJMjAzLjAuMTEzLjQyCTIwMAkxMDAwCUdFVAlleGFtcGxlLmNvbQkvcGFnZQktCVRlc3RCb3QvMS4wCS0JRXJyb3IJUmVxSWQtZWRnZTAwMglMSFI1MC1DMglodHRwcwlIVFRQLzEuMQktCTAuNTAw"
+    }
+  ]
+}

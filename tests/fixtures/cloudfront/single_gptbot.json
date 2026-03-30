@@ -1,0 +1,9 @@
+{
+  "requestId": "firehose-gptbot-001",
+  "timestamp": 1711641121000,
+  "records": [
+    {
+      "data": "MTcxMTY0MTEyMS44NDcJMjAuMTUuMjQwLjQyCTIwMAkxNTIzNAlHRVQJZXhhbXBsZS5jb20JL2Jsb2cvYWktc2VhcmNoLW9wdGltaXphdGlvbgktCU1vemlsbGEvNS4wJTIwKGNvbXBhdGlibGU7JTIwR1BUQm90LzEuMDslMjAraHR0cHM6Ly9vcGVuYWkuY29tL2dwdGJvdCkJLQlIaXQJRXhSZXFJZC1hYmMxMjMJREZXNTAtQzEJaHR0cHMJSFRUUC8yLjAJLQkwLjA0NQ=="
+    }
+  ]
+}

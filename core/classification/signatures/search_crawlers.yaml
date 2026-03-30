@@ -1,0 +1,44 @@
+version: "1.0.0"
+updated_at: "2026-03-28"
+bots:
+  - id: googlebot
+    name: Googlebot
+    visitor_type: search_engine_crawler
+    ai_platform: null
+    ua_patterns:
+      - "Googlebot"
+    rdns_suffixes:
+      - ".googlebot.com"
+      - ".google.com"
+    ip_ranges: []
+
+  - id: bingbot
+    name: Bingbot
+    visitor_type: search_engine_crawler
+    ai_platform: null
+    ua_patterns:
+      - "bingbot"
+    rdns_suffixes:
+      - ".search.msn.com"
+    ip_ranges: []
+
+  - id: yandexbot
+    name: YandexBot
+    visitor_type: search_engine_crawler
+    ai_platform: null
+    ua_patterns:
+      - "YandexBot"
+    rdns_suffixes:
+      - ".yandex.com"
+      - ".yandex.ru"
+    ip_ranges: []
+
+  - id: baiduspider
+    name: Baiduspider
+    visitor_type: search_engine_crawler
+    ai_platform: null
+    ua_patterns:
+      - "Baiduspider"
+    rdns_suffixes:
+      - ".baidu.com"
+    ip_ranges: []

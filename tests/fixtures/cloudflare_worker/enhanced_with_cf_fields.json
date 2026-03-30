@@ -1,0 +1,28 @@
+[
+  {
+    "timestamp": 1711641200000,
+    "host": "blog.example.com",
+    "method": "GET",
+    "path": "/api/health",
+    "query_string": "format=json",
+    "client_ip": "203.0.113.99",
+    "user_agent": "PerplexityBot/1.0",
+    "referer": "https://perplexity.ai/search?q=example",
+    "status_code": 200,
+    "response_bytes": 512,
+    "response_time_ms": 42,
+    "content_type": "application/json",
+    "cf_ray": "xyz789abc123-FRA",
+    "cf_country": "DE",
+    "cache_status": "DYNAMIC",
+    "tls_version": "TLSv1.3",
+    "http_version": "h2",
+    "cdn_bot_score": 2,
+    "sec_fetch_site": null,
+    "sec_fetch_dest": null,
+    "sec_fetch_mode": null,
+    "accept_language": null,
+    "colo": "FRA",
+    "asn": 13335
+  }
+]

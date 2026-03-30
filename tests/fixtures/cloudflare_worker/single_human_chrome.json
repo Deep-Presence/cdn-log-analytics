@@ -1,0 +1,28 @@
+[
+  {
+    "timestamp": 1711641322123,
+    "host": "example.com",
+    "method": "GET",
+    "path": "/pricing",
+    "query_string": "utm_source=google&utm_medium=cpc",
+    "client_ip": "198.51.100.17",
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    "referer": "https://www.google.com/",
+    "status_code": 200,
+    "response_bytes": 28456,
+    "response_time_ms": 120,
+    "content_type": "text/html; charset=utf-8",
+    "cf_ray": "def789ghi012-LHR",
+    "cf_country": "GB",
+    "cache_status": "MISS",
+    "tls_version": "TLSv1.3",
+    "http_version": "h2",
+    "cdn_bot_score": 95,
+    "sec_fetch_site": "cross-site",
+    "sec_fetch_dest": "document",
+    "sec_fetch_mode": "navigate",
+    "accept_language": "en-GB,en;q=0.9",
+    "colo": "LHR",
+    "asn": 5089
+  }
+]
